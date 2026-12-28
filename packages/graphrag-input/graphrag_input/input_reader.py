@@ -5,6 +5,7 @@
 
 from __future__ import annotations
 
+import codecs
 import logging
 import re
 from abc import ABCMeta, abstractmethod
@@ -31,6 +32,10 @@ class InputReader(metaclass=ABCMeta):
         **kwargs,
     ):
         self._storage = storage
+        # Editors and Excel often start UTF-8 files with a byte order mark;
+        # "utf-8-sig" drops it and reads files without one the same way.
+        if codecs.lookup(encoding).name == "utf-8":
+            encoding = "utf-8-sig"
         self._encoding = encoding
         self._file_pattern = file_pattern
 

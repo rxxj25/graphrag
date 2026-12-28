@@ -1,0 +1,4 @@
+{
+    "type": "patch",
+    "description": "Read input files that start with a UTF-8 byte order mark."
+}
